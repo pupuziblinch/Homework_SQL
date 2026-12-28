@@ -1,9 +1,12 @@
 package ru.netology.banklogin.data;
 
 import lombok.SneakyThrows;
+import org.apache.commons.dbutils.QueryRunner;
+import org.apache.commons.dbutils.handlers.BeanHandler;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class SQLHelper {
     private static final QueryRunner QUERY_RUNNER = new QueryRunner();
@@ -11,7 +14,7 @@ public class SQLHelper {
     private SQLHelper() {
     }
 
-    private static Connection.getConn() throws SQLExeption {
+    private static Connection getConn() throws SQLException {
         return DriverManager.getConnection(System.getProperty("db.url"), "app", "pass");
     }
 
